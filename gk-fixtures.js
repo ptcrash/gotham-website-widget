@@ -81,8 +81,6 @@
     { d: "2027-03-08", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
     { d: "2027-03-10", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" },
     { d: "2027-03-12", t: "practice", n: "Spring Practice", time: "7:00–8:30 PM", loc: "Gansevoort Field" },
-    { d: "2027-03-13", t: "social", n: "HSBC NYC SVNS", time: "~9:00 AM–6:00 PM", loc: "" },
-    { d: "2027-03-14", t: "social", n: "HSBC NYC SVNS", time: "~9:00 AM–6:00 PM", loc: "" },
     { d: "2027-03-15", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
     { d: "2027-03-17", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" },
     { d: "2027-03-20", t: "match", n: "v Washington Scandals", time: "", loc: "", comp: "IGR" },
