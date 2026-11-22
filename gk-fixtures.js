@@ -2,7 +2,8 @@
    Gotham Knights — Fixtures widget (v0.1, static data)
    Usage on Squarespace (Code Block):
      a div with id="gk-fixtures-root", then a script tag pointing at this file
-   Data: EVENTS below, hand-entered from the Fall/Winter 2026 sheet.
+   Data: EVENTS below, hand-entered from the Fall/Winter 2026 sheet and the
+   Dec 26 – Mar 27 event schedule (90% locked; subject to change).
    Rules: location shown only when a permit is confirmed; otherwise TBA.
    ============================================================ */
 (function () {
@@ -10,8 +11,8 @@
   if (!host) return;
 
   // ---- DATA ---------------------------------------------------------
-  // t: "match" | "practice"   time: "" = TBA   loc: "" = TBA
-  // Match titles: "v X" = home, "@ X" = away
+  // t: "match" | "practice" | "social"   time: "" = TBA   loc: "" = TBA
+  // Match titles: "v X" = home, "@ X" = away.   note: optional, e.g. "Weather permitting"
   var EVENTS = [
     { d: "2026-09-29", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall\'s Island · Field TBA" },
     { d: "2026-10-01", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall's Island · Field 74" },
@@ -35,13 +36,63 @@
     { d: "2026-11-12", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall's Island · Field 74" },
     { d: "2026-11-17", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
     { d: "2026-11-24", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
-    { d: "2026-12-01", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
-    { d: "2026-12-08", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
-    { d: "2026-12-15", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
-    { d: "2026-12-22", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
-    { d: "2026-12-29", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" }
+    { d: "2026-12-01", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2026-12-03", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2026-12-06", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2026-12-08", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2026-12-10", t: "practice", n: "Intro to Gotham", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2026-12-13", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2026-12-15", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2026-12-17", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2026-12-20", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-01-12", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2027-01-14", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2027-01-17", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-01-19", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2027-01-21", t: "practice", n: "Intro to Gotham", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2027-01-24", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-01-26", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2027-01-28", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2027-01-31", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-02-02", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2027-02-04", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2027-02-05", t: "social", n: "6 Nations Work & Watch: Ireland v England", time: "3:10 PM", loc: "Talea" },
+    { d: "2027-02-06", t: "practice", n: "Touch Training", time: "9:00–10:00 AM", loc: "McCarren Park" },
+    { d: "2027-02-06", t: "social", n: "6 Nations Watch Party", time: "10:00 AM", loc: "Talea" },
+    { d: "2027-02-07", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-02-09", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2027-02-11", t: "practice", n: "Intro to Gotham", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2027-02-13", t: "practice", n: "Touch Training", time: "9:00–10:00 AM", loc: "McCarren Park" },
+    { d: "2027-02-13", t: "social", n: "6 Nations Watch Party", time: "10:00 AM", loc: "Talea" },
+    { d: "2027-02-14", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-02-16", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
+    { d: "2027-02-18", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2027-02-20", t: "practice", n: "Touch Training", time: "9:00–10:00 AM", loc: "McCarren Park" },
+    { d: "2027-02-20", t: "social", n: "6 Nations Watch Party", time: "10:00 AM", loc: "Talea" },
+    { d: "2027-02-21", t: "practice", n: "Weight Training w/ Rena", time: "1:00–2:00 PM", loc: "CrossFit Wall Street" },
+    { d: "2027-02-27", t: "practice", n: "Touch Training", time: "9:00–10:00 AM", loc: "McCarren Park" },
+    { d: "2027-02-27", t: "social", n: "6 Nations Watch Party", time: "10:00 AM", loc: "Talea" },
+    { d: "2027-03-01", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
+    { d: "2027-03-03", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" },
+    { d: "2027-03-05", t: "social", n: "6 Nations Work & Watch", time: "3:10 PM", loc: "Talea" },
+    { d: "2027-03-05", t: "practice", n: "Spring Practice", time: "7:00–8:30 PM", loc: "Gansevoort Field" },
+    { d: "2027-03-06", t: "practice", n: "Intro to Gotham", time: "9:00–10:00 AM", loc: "McCarren Park" },
+    { d: "2027-03-06", t: "social", n: "6 Nations Watch Party", time: "10:00 AM", loc: "Talea" },
+    { d: "2027-03-08", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
+    { d: "2027-03-10", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" },
+    { d: "2027-03-12", t: "practice", n: "Spring Practice", time: "7:00–8:30 PM", loc: "Gansevoort Field" },
+    { d: "2027-03-13", t: "social", n: "HSBC NYC SVNS", time: "~9:00 AM–6:00 PM", loc: "" },
+    { d: "2027-03-14", t: "social", n: "HSBC NYC SVNS", time: "~9:00 AM–6:00 PM", loc: "" },
+    { d: "2027-03-15", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
+    { d: "2027-03-17", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" },
+    { d: "2027-03-20", t: "match", n: "v Washington Scandals", time: "", loc: "", comp: "IGR" },
+    { d: "2027-03-22", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
+    { d: "2027-03-24", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" },
+    { d: "2027-03-27", t: "match", n: "@ Washington Renegades", time: "", loc: "", comp: "IGR" },
+    { d: "2027-03-29", t: "practice", n: "Spring Practice", time: "8:30–10:00 PM", loc: "Chelsea Waterside Park" },
+    { d: "2027-03-31", t: "practice", n: "Spring Practice", time: "7:00–9:00 PM", loc: "James J. Walker Park" }
   ];
-  var CONFIG = { initial: 6, fullCalendarUrl: "/schedule", season: "Fall / Winter 2026" };
+  var CONFIG = { initial: 6, fullCalendarUrl: "/schedule", season: "Winter 2026 / Spring 2027" };
 
   // ---- SETUP --------------------------------------------------------
   if (!document.querySelector('link[data-gk-fonts]')) {
@@ -75,9 +126,9 @@
   // ---- STYLES -------------------------------------------------------
   var css = '\
 :host{all:initial;display:block;--navy-900:#07112a;--navy-800:#0a1736;--navy-700:#0d1d41;--navy-600:#142a5c;--navy-500:#1d3a78;--navy-300:#6680b8;--navy-200:#aab9d6;--navy-100:#d9e0ef;\
---gold-600:#d99e12;--gold-500:#fec526;--gold-400:#ffd45c;--white:#fff;--blue:#5b8def;\
+--gold-600:#d99e12;--gold-500:#fec526;--gold-400:#ffd45c;--white:#fff;--blue:#5b8def;--violet:#8b46c9;\
 --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,"SF Mono",Menlo,monospace;\
---border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.28);--c-match:var(--gold-500);--c-practice:var(--blue);\
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.28);--c-match:var(--gold-500);--c-practice:var(--blue);--c-social:var(--violet);\
 font-family:var(--font);color:var(--navy-100);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}\
 *{box-sizing:border-box;margin:0;padding:0}\
 .wrap{max-width:760px;margin:0 auto;padding:40px 0 16px}\
@@ -104,6 +155,7 @@ h2{font-weight:800;font-size:2rem;line-height:1.1;color:var(--white);margin-top:
 .meta{font-size:.875rem;color:var(--navy-200);margin-top:3px}\
 .meta .t{font-family:var(--mono);font-weight:500;color:var(--navy-100)}\
 .meta .tba{color:var(--navy-200);font-style:italic}\
+.meta .note{color:var(--navy-200);font-style:italic}\
 .type{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc);margin-top:7px}\
 .ha{flex:none;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:3px;background:var(--gold-500);color:var(--navy-700)}\
 .ha.away{background:transparent;color:var(--navy-100);border:1px solid var(--border-strong)}\
@@ -149,6 +201,7 @@ color:var(--ink-700);--border:var(--ink-200);--border-strong:var(--ink-300);--c-
 :host([data-theme="light"]) .meta{color:var(--ink-500)}\
 :host([data-theme="light"]) .meta .t{color:var(--ink-900)}\
 :host([data-theme="light"]) .meta .tba{color:var(--ink-500)}\
+:host([data-theme="light"]) .meta .note{color:var(--ink-500)}\
 :host([data-theme="light"]) .type{color:var(--tc)}\
 :host([data-theme="light"]) .row[style*="c-match"] .type{color:var(--gold-700)}\
 :host([data-theme="light"]) .ha.away{color:var(--navy-700);border-color:var(--ink-300)}\
@@ -176,23 +229,24 @@ color:var(--ink-700);--border:var(--ink-200);--border-strong:var(--ink-300);--c-
     + '<div class="body"></div><div class="foot"></div></div>';
   var barEl = shadow.querySelector(".bar"), tabsEl = shadow.querySelector(".tabs"), bodyEl = shadow.querySelector(".body"), footEl = shadow.querySelector(".foot");
 
-  function color(e){ return e.t === "match" ? "var(--c-match)" : "var(--c-practice)"; }
-  function label(e){ return e.t === "match" ? (e.comp || "Match") : "Practice"; }
+  function color(e){ return e.t === "match" ? "var(--c-match)" : e.t === "social" ? "var(--c-social)" : "var(--c-practice)"; }
+  function label(e){ return e.t === "match" ? (e.comp || "Match") : e.t === "social" ? "Social" : "Training"; }
   function filtered(){ return events.filter(function(e){ return state.filter === "all" || e.t === state.filter; }); }
 
   function rowHTML(e, isPast){
     var d = pD(e.d), ha = homeAway(e);
     var time = e.time ? '<span class="t">' + esc(e.time) + '</span>' : '<span class="tba">Time TBA</span>';
     var loc = e.loc ? esc(e.loc) : '<span class="tba">Location TBA</span>';
+    var note = e.note ? ' &middot; <span class="note">' + esc(e.note) + '</span>' : '';
     return '<li class="row' + (isPast ? ' past' : '') + '" style="--tc:' + color(e) + '">'
       + '<div class="date"><div class="m">' + MN[d.getMonth()] + '</div><div class="d">' + d.getDate() + '</div><div class="w">' + WD[d.getDay()] + '</div></div>'
-      + '<div class="main"><div class="name">' + esc(title(e)) + '</div><div class="meta">' + time + ' &middot; ' + loc + '</div><div class="type">' + esc(label(e)) + '</div></div>'
+      + '<div class="main"><div class="name">' + esc(title(e)) + '</div><div class="meta">' + time + ' &middot; ' + loc + note + '</div><div class="type">' + esc(label(e)) + '</div></div>'
       + (ha === "home" ? '<span class="ha">Home</span>' : ha === "away" ? '<span class="ha away">Away</span>' : '')
       + '</li>';
   }
 
   function renderBar(){
-    var chips = [{ k:"all", l:"All" }, { k:"match", l:"Matches", c:"var(--c-match)" }, { k:"practice", l:"Practice", c:"var(--c-practice)" }];
+    var chips = [{ k:"all", l:"All" }, { k:"match", l:"Matches", c:"var(--c-match)" }, { k:"practice", l:"Training", c:"var(--c-practice)" }, { k:"social", l:"Social", c:"var(--c-social)" }];
     barEl.innerHTML = chips.map(function(c){
       return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="' + (state.filter===c.k) + '"' + (c.c ? ' style="--dot:' + c.c + '"' : '') + '>' + (c.c ? '<span class="dot"></span>' : '') + c.l + '</button>';
     }).join("");
@@ -227,7 +281,7 @@ color:var(--ink-700);--border:var(--ink-200);--border-strong:var(--ink-300);--c-
     var selEvs = state.sel ? (byDay[state.sel] || []) : [];
     bodyEl.innerHTML = '<div class="cal"><div class="calhead"><button class="nav" data-nav="-1" aria-label="Previous month">&lsaquo;</button><h3>' + MNL[m] + ' ' + y + '</h3><button class="nav" data-nav="1" aria-label="Next month">&rsaquo;</button></div>'
       + '<div class="grid">' + WD.map(function(w){ return '<div class="dow">' + w + '</div>'; }).join('') + cells + '</div>'
-      + '<div class="legend"><span><i style="background:var(--c-match)"></i>Match</span><span><i style="background:var(--c-practice)"></i>Practice</span></div></div>'
+      + '<div class="legend"><span><i style="background:var(--c-match)"></i>Match</span><span><i style="background:var(--c-practice)"></i>Training</span><span><i style="background:var(--c-social)"></i>Social</span></div></div>'
       + (selEvs.length ? '<ol class="list daylist">' + selEvs.map(function(e){ return rowHTML(e, pD(e.d) < td); }).join('') + '</ol>' : '');
     bodyEl.querySelectorAll("[data-nav]").forEach(function(b){ b.onclick = function(){ var nm = m + Number(b.dataset.nav); state.cal = { y: y + Math.floor(nm/12), m: ((nm%12)+12)%12 }; state.sel = null; render(); }; });
     bodyEl.querySelectorAll("[data-d]").forEach(function(c){ var f = function(){ state.sel = state.sel === c.dataset.d ? null : c.dataset.d; render(); }; c.onclick = f; c.onkeydown = function(ev){ if (ev.key==='Enter'||ev.key===' ') { ev.preventDefault(); f(); } }; });

@@ -22,10 +22,12 @@ Pin to a commit SHA, not `@main` — jsDelivr caches branch URLs for up to 12 ho
 After every data change: commit, push, update the SHA in the Code Block.
 
 **Data:** the `EVENTS` array at the top of the file.
-- `t`: `"match"` or `"practice"`
+- `t`: `"match"`, `"practice"` (any training: practice, speed, weight, touch, Intro to Gotham), or `"social"`
 - `n`: match title `"v Opponent"` (home) or `"@ Opponent"` (away); `"Playoffs"` etc. for placeholders
-- `time`: `"7:00 PM"` or `""` for TBA
-- `loc`: venue, or `""` for TBA (matches). Practices are always "Randall's Island · Field NN"; use "Randall's Island · Field TBA" until the permit is confirmed.
+- `time`: `"7:00 PM"`, a range `"7:30–8:30 PM"`, or `""` for TBA
+- `loc`: venue, or `""` for TBA. For Randall's Island practices use "Randall's Island · Field TBA" until the permit is confirmed.
+- `comp`: competition tag shown on matches (`"EGU"`, `"IGR"`)
+- `note`: optional, shown after the venue (e.g. `"Weather permitting"`)
 
 **Roadmap:** replace `EVENTS` with a fetch from the club's public Google Calendars (or a small service in front of them).
 
