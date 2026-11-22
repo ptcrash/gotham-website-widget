@@ -28,6 +28,7 @@ After every data change: commit, push, update the SHA in the Code Block.
 - `loc`: venue, or `""` for TBA. For Randall's Island practices use "Randall's Island · Field TBA" until the permit is confirmed.
 - `comp`: competition tag shown on matches (`"EGU"`, `"IGR"`)
 - `note`: optional, shown after the venue (e.g. `"Weather permitting"`)
+- `label`: optional override for the small type label under the title (e.g. `"Club"` for the AGM, which otherwise reads "Social")
 
 **Roadmap:** replace `EVENTS` with a fetch from the club's public Google Calendars (or a small service in front of them).
 

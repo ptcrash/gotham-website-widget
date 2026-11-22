@@ -12,7 +12,7 @@
 
   // ---- DATA ---------------------------------------------------------
   // t: "match" | "practice" | "social"   time: "" = TBA   loc: "" = TBA
-  // Match titles: "v X" = home, "@ X" = away.   note: optional, e.g. "Weather permitting"
+  // Match titles: "v X" = home, "@ X" = away.   note: optional, e.g. "Weather permitting".   label: optional override for the type label, e.g. "Club"
   var EVENTS = [
     { d: "2026-09-29", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall\'s Island · Field TBA" },
     { d: "2026-10-01", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall's Island · Field 74" },
@@ -38,6 +38,7 @@
     { d: "2026-11-24", t: "practice", n: "Practice", time: "", loc: "Randall\'s Island · Field TBA" },
     { d: "2026-12-01", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
     { d: "2026-12-03", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2026-12-07", t: "social", n: "Annual General Assembly", time: "7:00–9:00 PM", loc: "134 W 29th St", label: "Club" },
     { d: "2026-12-08", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
     { d: "2026-12-10", t: "practice", n: "Intro to Gotham", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
     { d: "2026-12-15", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
@@ -219,7 +220,7 @@ color:var(--ink-700);--border:var(--ink-200);--border-strong:var(--ink-300);--c-
   var barEl = shadow.querySelector(".bar"), tabsEl = shadow.querySelector(".tabs"), bodyEl = shadow.querySelector(".body"), footEl = shadow.querySelector(".foot");
 
   function color(e){ return e.t === "match" ? "var(--c-match)" : e.t === "social" ? "var(--c-social)" : "var(--c-practice)"; }
-  function label(e){ return e.t === "match" ? (e.comp || "Match") : e.t === "social" ? "Social" : "Training"; }
+  function label(e){ if (e.label) return e.label; return e.t === "match" ? (e.comp || "Match") : e.t === "social" ? "Social" : "Training"; }
   function filtered(){ return events.filter(function(e){ return state.filter === "all" || e.t === state.filter; }); }
 
   function rowHTML(e, isPast){
