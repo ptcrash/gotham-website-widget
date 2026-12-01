@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gotham Knights RFC//Intro to Gotham Rugby//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:intro-2026-12-10@gotham.rugby
+DTSTAMP:20261201T204500Z
+DTSTART:20261211T003000Z
+DTEND:20261211T020000Z
+SUMMARY:Intro to Gotham Rugby
+LOCATION:The Ground NYC\, 130 Madison St\, New York\, NY
+DESCRIPTION:Arrive at 7:30 PM to sign your waiver. We start at 8:00 PM and 
+ go for drinks after.\n\nFree. Wear gym clothes and shoes you can run in. B
+ ring a water bottle if you have one.\n\nhttps://www.gotham.rugby/intro
+URL:https://www.gotham.rugby/intro
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Intro to Gotham Rugby tonight
+END:VALARM
+END:VEVENT
+END:VCALENDAR
