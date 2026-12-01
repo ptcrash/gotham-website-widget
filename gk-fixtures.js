@@ -13,6 +13,7 @@
   // ---- DATA ---------------------------------------------------------
   // t: "match" | "practice" | "social"   time: "" = TBA   loc: "" = TBA
   // Match titles: "v X" = home, "@ X" = away.   note: optional, e.g. "Weather permitting".   label: optional override for the type label, e.g. "Club"
+  // url + cta: optional button on the row, e.g. url: "/intro", cta: "Come try it" (cta defaults to "Details"). Hidden once the event has passed.
   var EVENTS = [
     { d: "2026-09-29", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall\'s Island · Field TBA" },
     { d: "2026-10-01", t: "practice", n: "Practice", time: "7:00 PM", loc: "Randall's Island · Field 74" },
@@ -40,7 +41,7 @@
     { d: "2026-12-03", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
     { d: "2026-12-07", t: "social", n: "Annual General Assembly", time: "7:00–9:00 PM", loc: "134 W 29th St", label: "Club" },
     { d: "2026-12-08", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
-    { d: "2026-12-10", t: "practice", n: "Intro to Gotham", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
+    { d: "2026-12-10", t: "practice", n: "Intro to Gotham Rugby", time: "8:00–9:00 PM", loc: "The Ground · Chinatown", url: "/intro?utm_source=homepage&utm_medium=schedule_widget", cta: "Come try it" },
     { d: "2026-12-15", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
     { d: "2026-12-17", t: "practice", n: "Practice", time: "8:00–9:00 PM", loc: "The Ground · Chinatown" },
     { d: "2027-01-12", t: "practice", n: "Speed Training", time: "7:30–8:30 PM", loc: "McCarren Park", note: "Weather permitting" },
@@ -129,7 +130,7 @@ h2{font-weight:800;font-size:2rem;line-height:1.1;color:var(--white);margin-top:
 .chip{display:inline-flex;align-items:center;gap:7px;font:600 .8125rem/1 var(--font);padding:9px 13px;border-radius:999px;border:1px solid var(--border-strong);background:transparent;color:var(--navy-100);cursor:pointer;transition:all .12s cubic-bezier(.2,0,0,1)}\
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--dot)}\
 .chip[aria-pressed="true"]{background:var(--white);color:var(--navy-700);border-color:var(--white)}\
-.chip:focus-visible,.btn:focus-visible,.tab:focus-visible,.day:focus-visible,.nav:focus-visible{outline:3px solid var(--gold-400);outline-offset:2px}\
+.chip:focus-visible,.btn:focus-visible,.cta:focus-visible,.tab:focus-visible,.day:focus-visible,.nav:focus-visible{outline:3px solid var(--gold-400);outline-offset:2px}\
 .tabs{display:flex;justify-content:center;gap:6px;margin:0 0 22px}\
 .tab{font:700 .75rem/1 var(--font);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:6px;border:0;background:var(--navy-800);color:var(--navy-200);cursor:pointer;transition:all .12s}\
 .tab[aria-selected="true"]{background:var(--gold-500);color:var(--navy-700)}\
@@ -149,6 +150,8 @@ h2{font-weight:800;font-size:2rem;line-height:1.1;color:var(--white);margin-top:
 .type{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc);margin-top:7px}\
 .ha{flex:none;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:3px;background:var(--gold-500);color:var(--navy-700)}\
 .ha.away{background:transparent;color:var(--navy-100);border:1px solid var(--border-strong)}\
+.cta{flex:none;font:700 .8125rem/1 var(--font);padding:11px 14px;border-radius:6px;border:2px solid var(--gold-500);background:var(--gold-500);color:var(--navy-700);text-decoration:none;white-space:nowrap;transition:all .12s cubic-bezier(.2,0,0,1)}\
+.cta:hover{background:var(--gold-400);border-color:var(--gold-400)}\
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}\
 .btn{font:700 .9375rem/1 var(--font);padding:13px 20px;border-radius:6px;border:2px solid var(--gold-500);background:var(--gold-500);color:var(--navy-700);cursor:pointer;text-decoration:none;transition:all .12s}\
 .btn:hover{background:var(--gold-400);border-color:var(--gold-400)}\
@@ -208,7 +211,7 @@ color:var(--ink-700);--border:var(--ink-200);--border-strong:var(--ink-300);--c-
 :host([data-theme="light"]) .day.has:hover{background:var(--paper-2)}\
 :host([data-theme="light"]) .day.sel{background:var(--navy-700);color:var(--white)}\
 :host([data-theme="light"]) .legend{color:var(--ink-500)}\
-@media (max-width:520px){.row{gap:12px;padding:12px}.name{font-size:1rem}.ha{display:none}h2{font-size:1.625rem}.day{min-height:34px;font-size:.75rem}}\
+@media (max-width:520px){.row{gap:12px;padding:12px;flex-wrap:wrap}.cta{flex:1 0 100%;text-align:center;padding:13px 14px}.name{font-size:1rem}.ha{display:none}h2{font-size:1.625rem}.day{min-height:34px;font-size:.75rem}}\
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}';
 
   // ---- RENDER -------------------------------------------------------
@@ -228,10 +231,12 @@ color:var(--ink-700);--border:var(--ink-200);--border-strong:var(--ink-300);--c-
     var time = e.time ? '<span class="t">' + esc(e.time) + '</span>' : '<span class="tba">Time TBA</span>';
     var loc = e.loc ? esc(e.loc) : '<span class="tba">Location TBA</span>';
     var note = e.note ? ' &middot; <span class="note">' + esc(e.note) + '</span>' : '';
+    var cta = (e.url && !isPast) ? '<a class="cta" href="' + esc(e.url) + '">' + esc(e.cta || "Details") + '</a>' : '';
     return '<li class="row' + (isPast ? ' past' : '') + '" style="--tc:' + color(e) + '">'
       + '<div class="date"><div class="m">' + MN[d.getMonth()] + '</div><div class="d">' + d.getDate() + '</div><div class="w">' + WD[d.getDay()] + '</div></div>'
       + '<div class="main"><div class="name">' + esc(title(e)) + '</div><div class="meta">' + time + ' &middot; ' + loc + note + '</div><div class="type">' + esc(label(e)) + '</div></div>'
       + (ha === "home" ? '<span class="ha">Home</span>' : ha === "away" ? '<span class="ha away">Away</span>' : '')
+      + cta
       + '</li>';
   }
 

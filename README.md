@@ -29,6 +29,7 @@ After every data change: commit, push, update the SHA in the Code Block.
 - `comp`: competition tag shown on matches (`"EGU"`, `"IGR"`)
 - `note`: optional, shown after the venue (e.g. `"Weather permitting"`)
 - `label`: optional override for the small type label under the title (e.g. `"Club"` for the AGM, which otherwise reads "Social")
+- `url` + `cta`: optional button on the row that links somewhere (e.g. `url: "/intro"`, `cta: "Come try it"`). `cta` defaults to "Details". The button disappears once the event has passed.
 
 **Roadmap:** replace `EVENTS` with a fetch from the club's public Google Calendars (or a small service in front of them).
 
